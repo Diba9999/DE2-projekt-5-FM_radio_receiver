@@ -36,10 +36,10 @@ V rámci prvního cvičení jsme rozdělili role v týmu, seznámili se s dostup
 | :--- | :---: | :--- |
 | **Raspberry Pi Pico** | — | Hlavní řídicí mikrokontrolér (RP2040, MicroPython) |
 | **Si4703 FM Tuner** | `I2C` | Příjem FM vysílání, demodulace audia a čtení RDS/RSSI |
-| **LCD Nokia 5110 (PCD8544)** | `SPI` | Grafické zobrazení frekvence, hlasitosti, RSSI a RDS |
+| **OLED displej SH1106** | `SPI` | Grafické zobrazení frekvence, hlasitosti, RSSI a RDS |
 | **Rotační enkodér** | `GPIO` | Plynulé ladění frekvence a pohyb v menu |
 | **Potenciometr B10K** | `ADC` / analog | Regulace hlasitosti (nebo nastavení kontrastu / vstupu) |
-| **Tlačítka / Joystick** | `GPIO` | Výběr oblíbených stanic a potvrzování voleb |
+| **Tlačítka** | `GPIO` | Výběr oblíbených stanic a potvrzování voleb |
 
 ### Blokové schéma
 
@@ -58,7 +58,7 @@ Všechny připojené moduly jsou napájeny z větve **3,3 V** a mají společnou
 > [!NOTE]
 > Doplnit názvy pinu i v schématu
 
-![Connection of modules](img/DE2_zapojení_v1.1.png)
+![Connection of modules](img/DE2_navrh_v3.png)
 
 | Modul | Pin modulu | Pin na Pico W | Fyzický pin | Poznámka / konfigurace |
 | :--- | :---: | :---: | :---: | :--- |
@@ -75,6 +75,8 @@ Všechny připojené moduly jsou napájeny z větve **3,3 V** a mají společnou
 | **Rotační enkodér** | `+` / `GND` | `3V3` / `GND` | 36 / 3 | Napájení 3,3 V (bezpečné pro logiku RP2040) |
 | **Potenciometr** | `SIG` | `GP26` (`ADC0`) | 31 | Analogový vstup `0 – 3,3 V` |
 | **Potenciometr** | `VCC` / `GND` | `3V3` / `GND` | 36 / 23 | Referenční napájení 3,3 V |
+| **Tlačítko 1 (BTN1)** | `1` / `2` | `GP16` / `GND` | 21 / 23 | Vstup `Pin.IN, Pin.PULL_UP`, spíná proti `GND` (aktivní `LOW`) |
+| **Tlačítko 2 (BTN2)** | `1` / `2` | `GP17` / `GND` | 22 / 23 | Vstup `Pin.IN, Pin.PULL_UP`, spíná proti `GND` (aktivní `LOW`) |
 
 
 ### Zamýšlené časování úloh (Task timing)
@@ -89,6 +91,7 @@ Všechny připojené moduly jsou napájeny z větve **3,3 V** a mají společnou
 | **Čtení potenciometru (hlasitost)** | Periodicky (`ticks_ms`) | `200 ms` (`5 Hz`) | Průměrování 10 vzorků ADC, volání `set_volume()` jen při změně |
 | **Překreslení displeje** | Událostně / periodicky | Při změně / max. `500 ms` | Aktualizace frekvence, kroku, hlasitosti, RSSI a RDS |
 | **Vyčítání RDS a RSSI** | Periodicky (`ticks_ms`) | `40 ms` / `1 s` | Kontrola příznaku `RDSR` v registru `STATUSRSSI` a aktualizace textu |
+| **Stisk tlačítek (`BTN1`/`BTN2`)** | Softwarové IRQ (`IRQ_FALLING`) | Debounce `200 ms` | Přepínání předvoleb / vyhledávání stanic (příp. dlouhý stisk pro uložení) |
 
 ### Použité knihovny a prostředí
 
