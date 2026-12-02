@@ -25,7 +25,7 @@ reset.value(1)
 time.sleep_ms(10)
 
 # Inicializace sběrnice
-i2c = I2C(I2C_BUS, sda=Pin(SDA_PIN), scl=Pin(SCL_PIN), freq=100000)
+i2c = I2C(I2C_BUS, sda=Pin(SDA_PIN), scl=Pin(SCL_PIN), freq=400000)
 
 # Start rádia
 frekvence = 0
@@ -35,7 +35,7 @@ trans_hlasitost = 0
 poll_obj = select.poll()
 poll_obj.register(sys.stdin, select.POLLIN)
 
-i2c = I2C(sda=Pin(4), scl=Pin(5), freq=400000)
+
 oled = SH1106_I2C(i2c)
 rotary_encoder.setup()
 
