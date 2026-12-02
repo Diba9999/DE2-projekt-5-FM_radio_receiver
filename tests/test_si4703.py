@@ -33,17 +33,17 @@ class Si4703:
 
     def _init_radio(self):
         self.read_registers()
-        self.registers[0x07] = 0x8100 # Povolení oscilátoru
+        self.registers[0x07] = 0x8100 # Povoleni oscilátoru
         self.update_registers()
         time.sleep_ms(500)
         
         self.read_registers()
-        self.registers[self.POWERCFG] = 0x4001 # Zapnutí IC
-        self.registers[self.SYSCONFIG1] |= (1 << 12) # Povolení RDS
+        self.registers[self.POWERCFG] = 0x4001 # Zapnuti I2C
+        self.registers[self.SYSCONFIG1] |= (1 << 12) # Povoleni RDS
         self.registers[self.SYSCONFIG1] |= (1 << 11) # 50kHz Europe setup (DE)
         self.registers[self.SYSCONFIG2] |= (1 << 4)  # 100kHz spacing pro Evropu (SPACE0)
-        self.registers[self.SYSCONFIG2] &= 0xFFF0    # Vynulování hlasitosti
-        self.registers[self.SYSCONFIG2] |= 0x0001    # Nastavení minimální hlasitosti
+        self.registers[self.SYSCONFIG2] &= 0xFFF0    # Vynulovani hlasitosti
+        self.registers[self.SYSCONFIG2] |= 0x0001    # Nastaveni minimalni hlasitosti
         self.update_registers()
         time.sleep_ms(110)
 
