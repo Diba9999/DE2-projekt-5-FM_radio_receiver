@@ -107,7 +107,7 @@ def update_display(oled, freq, step_size):
     oled.text(f"Krok: {step_size:.1f} MHz", 0, 30)
     oled.show()
 
-# Tstování
+# Testovani
 
 from machine import Pin, I2C
 
