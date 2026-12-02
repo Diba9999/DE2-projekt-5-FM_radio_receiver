@@ -31,7 +31,7 @@ class Si4703:
 
     def _init_radio(self):
         self.read_registers()
-        self.registers[0x07] = 0x8100 # Povoleni oscilátoru
+        self.registers[0x07] = 0x8100 # Povoleni oscilatoru
         self.update_registers()
         time.sleep_ms(500)
         
