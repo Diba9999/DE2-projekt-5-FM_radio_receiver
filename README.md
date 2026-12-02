@@ -3,7 +3,7 @@
 ![Language](https://img.shields.io/badge/Language-MicroPython-3776AB?logo=micropython)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Projekt digitálně laděného FM přijímače založeného na mikrokontroléru **Raspberry Pi Pico** a rádiovém modulu **Si4703**. Zařízení umožňuje ladění stanic pomocí rotačního enkodéru, ukládání předvoleb a zobrazování provozních parametrů i RDS informací na grafickém displeji.
+Projekt digitálně laděného FM přijímače založeného na mikrokontroléru **Raspberry Pi Pico W** a rádiovém modulu **Si4703**. Zařízení umožňuje ladění stanic pomocí rotačního enkodéru, ukládání předvoleb a zobrazování provozních parametrů i RDS informací na grafickém displeji.
 
 ### Týmové rozdělení
 
@@ -17,8 +17,8 @@ Projekt digitálně laděného FM přijímače založeného na mikrokontroléru 
 ### Základní funkce
 - **Příjem a demodulace FM** (Si4703) s výstupem do sluchátek nebo reproduktoru.
 - **Digitální ladění** (87,5 – 108,0 MHz) pomocí rotačního enkodéru.
-- **Ovládání hlasitosti a předvoleb** pomocí tlačítek či joysticku.
-- **Zobrazení údajů na LCD:** frekvence, hlasitost, síla signálu (**RSSI**) a **RDS** (název stanice, RadioText).
+- **Ovládání hlasitosti a předvoleb** pomocí tlačítek.
+- **Zobrazení údajů na OLED:** frekvence, hlasitost, síla signálu (**RSSI**) a **RDS** (název stanice, RadioText).
 
 ## Obsah
 - [Lab1: Proposal and architecture](#lab1-proposal-and-architecture)
@@ -34,9 +34,9 @@ V rámci prvního cvičení jsme rozdělili role v týmu, seznámili se s dostup
 ### Použitý hardware
 | Modul / součástka | Rozhraní | Účel v projektu |
 | :--- | :---: | :--- |
-| **Raspberry Pi Pico** | — | Hlavní řídicí mikrokontrolér (RP2040, MicroPython) |
+| **Raspberry Pi Pico W** | — | Hlavní řídicí mikrokontrolér (RP2040, MicroPython) |
 | **Si4703 FM Tuner** | `I2C` | Příjem FM vysílání, demodulace audia a čtení RDS/RSSI |
-| **OLED displej SH1106** | `SPI` | Grafické zobrazení frekvence, hlasitosti, RSSI a RDS |
+| **OLED displej SH1106** | `I2C` | Grafické zobrazení frekvence, hlasitosti, RSSI a RDS |
 | **Rotační enkodér** | `GPIO` | Plynulé ladění frekvence a pohyb v menu |
 | **Potenciometr B10K** | `ADC` / analog | Regulace hlasitosti (nebo nastavení kontrastu / vstupu) |
 | **Tlačítka** | `GPIO` | Výběr oblíbených stanic a potvrzování voleb |
@@ -107,16 +107,17 @@ Všechny připojené moduly jsou napájeny z větve **3,3 V** a mají společnou
 
 ```text
 fm-radio-pico/
-├── lib/
-│   ├── sh1106_oled.py            # Ovladač OLED displeje SH1106
+├── img/                          # Složka pro obrázky
+├── src/
+│   ├── main.py                   # Hlavní program
 │   ├── rotary_encoder.py         # Obsluha rotačního enkodéru a tlačítka
 │   ├── Si4703Library.py          # Ovladač FM tuneru Si4703
+│   └── sh1106_oled.py            # Ovladač OLED displeje SH1106
 ├── tests/
-│   ├── test_dislay_oled.py       # Samostatný test OLED displeje
+│   ├── test_display_oled.py      # Samostatný test OLED displeje
 │   ├── test_rotary_encoder.py    # Samostatný test enkodéru
 │   ├── test_potentiometer.py     # Samostatný test potenciometru
 │   └── test_si4703.py            # Samostatný test FM modulu
-├── main.py                       # Finální program
 ├── LICENSE
 └── README.md
 ```
@@ -154,7 +155,7 @@ from display_oled import SH1106_I2C, update_display
 # INICIALIZACE PERIFERIÍ
 # ==========================================
 
-# Nastavení pinů pro Raspberry Pi Pico
+# Nastavení pinů pro Raspberry Pi Pico W
 RESET_PIN = 15
 SDA_PIN = 4
 SCL_PIN = 5
