@@ -1,7 +1,7 @@
 """
 Soubor:  test_si4703.py
-Ucel:    Ovladac OLED displeje SH1106 (I2C) pro MicroPython
-Autori:  Jakub Dibelka, Martin Doucha, Matěj Jurka 
+Ucel:    Test FM tuneru SI4703 (I2C) pro MicroPython
+Autori:  Jakub Dibelka, Martin Doucha, Matej Jurka 
 Puvod: Kostra programu generovana pomoci Gemini, rucni ladeni
 Datum:   11.11.2026
 """
@@ -9,7 +9,7 @@ Datum:   11.11.2026
 import time
 
 # ==========================================
-# KNIHOVNA PRO OVLÁDÁNÍ MODULU SI4703
+# KNIHOVNA PRO OVLADANI MODULU SI4703
 # ==========================================
 
 class Si4703:
@@ -33,7 +33,7 @@ class Si4703:
 
     def _init_radio(self):
         self.read_registers()
-        self.registers[0x07] = 0x8100 # Povoleni oscilátoru
+        self.registers[0x07] = 0x8100 # Povoleni oscilatoru
         self.update_registers()
         time.sleep_ms(500)
         
