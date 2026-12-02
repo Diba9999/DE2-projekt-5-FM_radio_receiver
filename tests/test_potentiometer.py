@@ -1,7 +1,7 @@
 """
 Soubor:  test_potentiometer.py
 Ucel:    Testovaci kod pro potenciometr (ovladani halsitosti)
-Autori:  Jakub Dibelka, Martin Doucha, Matěj Jurka
+Autori:  Jakub Dibelka, Martin Doucha, Matej Jurka
 Datum:   11.11.2026
 """
 from machine import ADC, Pin
