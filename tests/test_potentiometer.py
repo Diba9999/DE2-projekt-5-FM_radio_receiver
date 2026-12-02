@@ -1,3 +1,9 @@
+"""
+Soubor:  test_potentiometer.py
+Ucel:    Testovaci kod pro potenciometr (ovladani halsitosti)
+Autori:  Jakub Dibelka, Martin Doucha, Matěj Jurka
+Datum:   11.11.2026
+"""
 from machine import ADC, Pin
 import time
 
@@ -24,7 +30,7 @@ def get_percent():
     return max(0, min(100, round(raw * 100 / 65535)))
 
 # ==========================================
-# TESTOVÁNÍ
+# TESTOVANI
 # ==========================================
 
 print("Test potenciometru na GP26 spusten. Otacej od dorazu k dorazu...")
