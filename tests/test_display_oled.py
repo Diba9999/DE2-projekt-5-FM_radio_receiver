@@ -1,3 +1,12 @@
+"""
+Soubor:  test_display_oled.py
+Ucel:    Ovladac OLED displeje SH1106 (I2C) pro MicroPython
+Autori:  Jakub Dibelka, Martin Doucha, Matej Jurka
+Puvod:   Prevzato z materialu predmetu DE2 (autor Tomas Fryza), uprava pro vlastni aplikaci
+Datum:   18.11.2026
+"""
+
+
 import framebuf
 import time
 
