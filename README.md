@@ -104,16 +104,13 @@ Všechny připojené moduly jsou napájeny z větve **3,3 V** a mají společnou
 | `lib/potentiometer.py` | Vlastní implementace týmu | Čtení ADC (`GP26`), průměrování šumu a převod na rozsah hlasitosti `0 – 15` |
 
 ### Struktura programů v repozitáři
-> [!NOTE]
-> Navrhnutá struktora obsahuje programy, které ještě nejdou vloženy do repozitáře, ale budou v budoucnu vloženy.
 
 ```text
 fm-radio-pico/
 ├── lib/
 │   ├── sh1106_oled.py            # Ovladač OLED displeje SH1106
 │   ├── rotary_encoder.py         # Obsluha rotačního enkodéru a tlačítka
-│   ├── Si4703Library.py                 # Ovladač FM tuneru Si4703
-│   └── potentiometer.py          # Obsluha potenciometru (ADC)
+│   ├── Si4703Library.py          # Ovladač FM tuneru Si4703
 ├── tests/
 │   ├── test_dislay_oled.py       # Samostatný test OLED displeje
 │   ├── test_rotary_encoder.py    # Samostatný test enkodéru
@@ -133,6 +130,11 @@ Sloučení samostatně otestovaných modulů do jednoho hlavního programu (`mai
 - [x] **Řízení hlasitosti:** Periodické čtení potenciometru (`GP26`) a aktualizace hlasitosti tuneru bez blokování smyčky.
 - [x] **Uživatelské rozhraní:** Vykreslování aktuální frekvence, kroku, hlasitosti, RSSI a RDS na OLED displeji.
 - [ ] **Získávání RDS:** Vyčítání RDS zobrazení na OLED displeji (zatím v main.py hodnoty pouze pro test OLED)
+
+> [!NOTE]
+> **Stav po cvičení (Lab3):**
+> - **Hotovo:** Byly opraveny chyby v knihovnách jednotlivých periferií, vytvořen hlavní program `main.py` a úspěšně zprovozněno ovládání FM tuneru (ladění, hlasitost, displej).
+> - **Zbývá dořešit:** Aktuálně se nedaří vyčítat reálná RDS data ze Si4703 (na displeji se zatím zobrazují pouze zástupné testovací hodnoty). Dekódování RDS bude doladěno v dalším cvičení.
 
 ### Architektura hlavního programu (`main.py`)
 
