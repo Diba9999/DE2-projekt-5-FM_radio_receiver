@@ -1,8 +1,17 @@
+"""
+Soubor:  test_rotary_encoder.py
+Ucel:    Driver pro rotacni enkoder pro MicroPython
+Autori:  Jakub Dibelka, Martin Doucha, Matej Jurka
+Puvod:   Prevazne vlastni program, ladeni pomoci Gemini
+Datum:   18.11.2026
+"""
+
+
 from machine import Pin
 import time
 
 # ==========================================
-# DEFINICE PRO ROTAČNÍ ENKODÉR
+# DEFINICE PRO ROTACNI ENKODER
 # ==========================================
 steps = 0
 button_pressed = False
@@ -56,7 +65,7 @@ def is_button_pressed():
     return False
 
 # ==========================================
-# TESTOVACÍ SMYČKA
+# TESTOVACI SMYCKA
 # ==========================================
 encoder_setup()
 hodnota = 0
