@@ -43,7 +43,7 @@ rotary_encoder.setup()
 pot = ADC(Pin(26))
 
 freq = 876
-step_size = 0.1
+step_size = 10
 stanice = "Impuls"
 pisnicka = "Never Gonna Give You Up"
 
@@ -86,15 +86,23 @@ def main():
     
     radio = Si4703(i2c, reset)
     radio.set_volume(0)
-
+    last_volume = -1
 
     while True:
         # Potenciometr a nastavení hlasitosti
-        raw = adc.read_u16()
-        trans_hlasitost = transformace_hlasitosti(raw, 300, 65535, 0, 15)
-        radio.set_volume(int(trans_hlasitost))
-
+        current_volume = read_volume(pot)
         changed = False
+
+        if current_volume != last_volume:
+            radio.set_volume(current_volume)
+            last_volume = current_volume
+            changed = True
+        
+       # raw = adc.read_u16()
+        #trans_hlasitost = transformace_hlasitosti(raw, 300, 65535, 0, 15)
+        #radio.set_volume(int(trans_hlasitost))
+
+        
         
         # Čtení enkóderu
         step = rotary_encoder.get_step()
@@ -120,13 +128,13 @@ def main():
             ch = sys.stdin.read(1).lower()
     
             if ch == 'a':
-                frekvence = 910
-                radio.set_channel(frekvence)
+                freq = 910
+                radio.set_channel(freq)
                 zobraz_info()
 
             elif ch == 'b':
-                frekvence = 1055
-                radio.set_channel(frekvence)
+                freq = 1055
+                radio.set_channel(freq)
                 zobraz_info()
 
             elif ch == 'r':
@@ -141,11 +149,11 @@ def main():
             changed = True
 
         if changed:
-            update_display(oled, freq/10, step_size/10, round(trans_hlasitost,1), stanice, pisnicka, scroll_pos)
+            update_display(oled, freq/10, step_size/10, round(last_volume,1), stanice, pisnicka, scroll_pos)
 
-            time.sleep_ms(50)
+            time.sleep_ms(1)
             
-            print(f"Hlasitost: {round(trans_hlasitost,1)}")
+            print(f"Hlasitost: {round(last_volume,1)}")
             print(f"Frekvence: {round(freq,1)}")
 
 
