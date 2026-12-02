@@ -1,5 +1,5 @@
 """
-Soubor: rotary_encoder.py
+Soubor:  rotary_encoder.py
 Ucel:    Knihovna pro rotacni encoder pro Micropython
 Autori:  Jakub Dibelka, Martin Doucha, Matej Jurka
 Datum:   25.11.2026
