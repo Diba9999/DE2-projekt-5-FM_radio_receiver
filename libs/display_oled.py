@@ -1,3 +1,12 @@
+"""
+Soubor:  display_oled.py
+Ucel:    Ovladac OLED displeje SH1106 (I2C) pro MicroPython
+Autori:  Jakub Dibelka, Martin Doucha, Matej Jurka
+Puvod:   Prevzato z materialu predmetu DE2 (autor Tomas Fryza), uprava pro vlastni aplikaci
+Datum:   25.11.2026
+"""
+
+
 import framebuf
 import time
 
@@ -95,21 +104,21 @@ class SH1106_I2C(framebuf.FrameBuffer):
 def update_display(oled, freq, step_size, volume, rds_station="", rds_song="", scroll_pos=0):
     oled.fill(0)
 
-    # 1. a 2. řádek: Zobrazení olvádaných parametrů (frekvence, krok, hlasitost)
+    # 1. a 2. radek: Zobrazeni olvadanych parametru (frekvence, krok, hlasitost)
     oled.fill_rect(0, 0, 128, 21, 1)
     oled.text(f"F: {freq:.1f} MHz", 2, 2, 0)
     oled.text(f"K:{step_size:.1f} | H:{volume:.0f}", 2, 12, 0)
 
-    # 3. řádek: Název stanice
+    # 3. radek: Nazev stanice
     station = (rds_station.strip() or "---")[:16]
     oled.text(station, (128 - len(station) * 8) // 2, 28)
     oled.hline(0, 43, 128, 1)
 
-    # 4. řádek: Název písničky (s posuvem)
+    # 4. radek: Nazev pisnicky (s posuvem)
     song = rds_song.strip()
     if len(song) > 16:
         padded = song + "   "
-        pause = 6  # Počet kroků pauzy na začátku
+        pause = 6  # Pocet kroku pauzy na zacatku
         cycle = len(padded) + pause
         step = scroll_pos % cycle
         idx = 0 if step < pause else (step - pause)
