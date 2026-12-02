@@ -43,7 +43,7 @@ V rámci prvního cvičení jsme rozdělili role v týmu, seznámili se s dostup
 
 ### Blokové schéma
 
-![Block diagram of the FM receiver](img/DE2_navrh_v2.png)
+![Block diagram of the FM receiver](img/DE2_navrh_v3.png)
 
 
 
@@ -58,7 +58,7 @@ Všechny připojené moduly jsou napájeny z větve **3,3 V** a mají společnou
 > [!NOTE]
 > Doplnit názvy pinu i v schématu
 
-![Connection of modules](img/DE2_navrh_v3.png)
+![Connection of modules](img/DE2_zapojeni_v1.1.png)
 
 | Modul | Pin modulu | Pin na Pico W | Fyzický pin | Poznámka / konfigurace |
 | :--- | :---: | :---: | :---: | :--- |
