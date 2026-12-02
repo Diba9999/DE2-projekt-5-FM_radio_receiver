@@ -1,14 +1,20 @@
+"""
+Soubor: rotary_encoder.py
+Ucel:    Knihovna pro rotacni encoder pro Micropython
+Autori:  Jakub Dibelka, Martin Doucha, Matej Jurka
+Datum:   25.11.2026
+"""
 from machine import Pin
 import time
 
-# Proměnné pro stav enkodéru
+# Promenne pro stav enkoderu
 steps = 0
 button_pressed = False
 last_press = 0
 last_step = 0
 previous_state = 0
 
-# Inicializace pinů
+# Inicializace pinu
 clk = Pin(12, Pin.IN, Pin.PULL_UP)
 dt = Pin(13, Pin.IN, Pin.PULL_UP)
 button = Pin(14, Pin.IN, Pin.PULL_UP)
@@ -18,7 +24,7 @@ def encoder_handler(pin):
     clk_state = clk.value()
     now = time.ticks_ms()
 
-    # Ignorujeme zákmity kratší než 2 ms při sepnutí i rozepnutí
+    # Ignorujeme zakmity kratsi než 2 ms pri sepnuti i rozepnuti
     if clk_state != previous_state and time.ticks_diff(now, last_step) > 2:
         if clk_state == 0:
             if clk_state != dt.value():
