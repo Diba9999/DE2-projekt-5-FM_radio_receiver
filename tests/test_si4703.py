@@ -1,3 +1,11 @@
+"""
+Soubor:  test_si4703.py
+Ucel:    Ovladac OLED displeje SH1106 (I2C) pro MicroPython
+Autori:  Jakub Dibelka, Martin Doucha, Matěj Jurka 
+Puvod: Kostra programu generovana pomoci Gemini, rucni ladeni
+Datum:   11.11.2026
+"""
+
 import time
 
 # ==========================================
