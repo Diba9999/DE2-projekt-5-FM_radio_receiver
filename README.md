@@ -18,12 +18,13 @@ Projekt digitálně laděného FM přijímače založeného na mikrokontroléru 
 - **Příjem a demodulace FM** (Si4703) s výstupem do sluchátek nebo reproduktoru.
 - **Digitální ladění** (87,5 – 108,0 MHz) pomocí rotačního enkodéru.
 - **Ovládání hlasitosti a předvoleb** pomocí tlačítek.
-- **Zobrazení údajů na OLED:** frekvence, hlasitost, síla signálu (**RSSI**) a **RDS** (název stanice, RadioText).
+- **Zobrazení údajů na OLED:** frekvence, hlasitost a **RDS** (název stanice, RadioText).
 
 ## Obsah
 - [Lab1: Proposal and architecture](#lab1-proposal-and-architecture)
 - [Lab2: Device modules](#lab2-device-modules)
 - [Lab3: System integration](#lab3-system-integration)
+- [Lab4: Verification and polish](#lab4-verification-and-polish)
 
 
 
@@ -43,7 +44,7 @@ V rámci prvního cvičení jsme rozdělili role v týmu, seznámili se s dostup
 
 ### Blokové schéma
 
-![Block diagram of the FM receiver](img/DE2_navrh_v3.png)
+![Block diagram of the FM receiver](img/DE2_navrh_v4.png)
 
 
 
@@ -56,7 +57,7 @@ Ověření funkčnost jednotlivých periferií samostatně před jejich spojení
 Všechny připojené moduly jsou napájeny z větve **3,3 V** a mají společnou zem **GND**.
 
 
-![Connection of modules](img/DE2_zapojení_v1.1.png)
+![Connection of modules](img/DE2_zapojeni_v2.png)
 
 | Modul | Pin modulu | Pin na Pico W | Fyzický pin | Poznámka / konfigurace |
 | :--- | :---: | :---: | :---: | :--- |
@@ -328,3 +329,16 @@ if __name__ == "__main__":
 ```
 
 </details>
+
+
+## Lab4: Verification and polish
+Finální ověření funkčnosti celého systému, odstranění chyb v kódu i dokumentaci a doladění uživatelského rozhraní.
+
+### Provedené opravy a finální doladění
+- [x] **Oprava programu:** Oprava několika řádku pros právné fungovaání programu.
+- [x] **Ladění programu:** Oprava kódu aby běžel rychle a nebyl zatěžován zbytečnými cykly.
+- [x] **Zprovoznění RDS:** Na hodině jsme zprovoznili čtění RDS a jeho správné zobrazení<!-- DOPLŇTE ZDE: např. Oprava vyčítání a dekódování RDS dat ze Si4703 / stabilizace signálu / úprava vykreslování na OLED -->
+
+> [!NOTE]
+> **Stav po dokončení projektu (Lab4):**
+> - **Podařilo se opravit:** Hodnoty z RDS občas nefungují správně (mohlo být způsobeno sílou signálu)<!-- DOPLŇTE ZDE: stručný popis toho, co se ve finále podařilo rozchodit a opravit -->
