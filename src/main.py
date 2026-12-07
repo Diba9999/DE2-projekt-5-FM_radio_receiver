@@ -1,3 +1,11 @@
+"""
+Soubor:  main.py
+Ucel:    Hlavni program ovladacjici FM tuner, OLED displej ovladan potenciometrem a tlacitky
+Autori:  Martin Doucha, Matej Jurka, Jakub Dibelka
+Datum:   2.12.2026
+"""
+
+
 import sys
 import select
 import time
@@ -7,10 +15,10 @@ import rotary_encoder
 from display_oled import SH1106_I2C, update_display
 
 # ==========================================
-# INICIALIZACE PERIFERIÍ
+# INICIALIZACE PERIFERII
 # ==========================================
 
-# Nastavení pinů pro Raspberry Pi Pico
+# Nastaveni pinu pro Raspberry Pi Pico
 RESET_PIN = 15
 SDA_PIN = 4
 SCL_PIN = 5
@@ -18,34 +26,34 @@ I2C_BUS = 0
 RDS = Pin(16, Pin.IN, Pin.PULL_UP)
 PRESET = Pin(17, Pin.IN, Pin.PULL_UP)
 
-# Seznam předvoleb: (frekvence, název stanice)
+# Seznam predvoleb: (frekvence, nazev stanice)
 PRESETS = [
-    (951, "R-ZURNAL"),   # 95,1 MHz - ČRo Radiožurnál
-    (876, "IMPULS"),     # 87,6 MHz - Rádio Impuls
-    (1065, "CRO BRNO"),  # 106,5 MHz - ČRo Brno
-    (1055, "EVROPA 2"),  # 105,5 MHz - Evropa 2
-    (1045, "RADIO F1"),  # 104,5 MHz - Frekvence 1
-    (904, "VLTAVA"),     # 90,4 MHz - ČRo Vltava
-    (1030, "KROKODYL"),  # 103,0 MHz - Rádio Krokodýl
+    (951, "R-ZURNAL"),   
+    (876, "IMPULS"),     
+    (1065, "CRO BRNO"),  
+    (1055, "EVROPA 2"),  
+    (1045, "RADIO F1"),  
+    (904, "VLTAVA"),     
+    (1030, "KROKODYL"),  
 ]
 
 preset_idx = 0
 
-# Fyzický start I2C a hardwarový reset (SDIO na chvíli LOW)
+# Start I2C a kratky reset
 sda = Pin(SDA_PIN, Pin.OUT, value=0)
 reset = Pin(RESET_PIN, Pin.OUT, value=0)
 time.sleep_ms(10)
 reset.value(1)
 time.sleep_ms(10)
 
-# Inicializace sběrnice
+# Inicializace sbernice
 i2c = I2C(I2C_BUS, sda=Pin(SDA_PIN), scl=Pin(SCL_PIN), freq=400000)
 
-# Start rádia
+# Start radia
 frekvence = 0
 trans_hlasitost = 0
 
-# Sledování vstupů z REPL konzole
+# Sledovani vstupu z REPL konzole
 poll_obj = select.poll()
 poll_obj.register(sys.stdin, select.POLLIN)
 
@@ -70,9 +78,8 @@ print("n d     Zmena frekvence nahoru/dolu")
 print("r       Nacteni RDS dat (15 sekund timeout)\n")
 
 
-
 # ==========================================
-# DEFINICE FUNKCÍ
+# DEFINICE FUNKCI
 # ==========================================
 
 def zobraz_info():
@@ -91,7 +98,7 @@ def read_volume(pot, samples=8):
 
 
 # ==========================================
-# HLAVNÍ PROGRAM
+# HLAVNI PROGRAM
 # ==========================================
 
 def main():
@@ -102,7 +109,7 @@ def main():
     last_volume = -1
 
     while True:
-        # Potenciometr a nastavení hlasitosti
+        # Potenciometr a nastaveni hlasitosti
         current_volume = read_volume(pot)
         changed = False
 
@@ -135,7 +142,7 @@ def main():
             ch = sys.stdin.read(1).lower()
 
             if ch == 'a':
-                freq = 951   # CRo Radiozurnal Brno (spolehlive posila nazev pisnicky v RT)
+                freq = 951   # CRo Radiozurnal Brno (silny signal)
                 radio.set_channel(freq)
                 stanice, pisnicka = "", ""
                 scroll_pos = 0
@@ -155,7 +162,7 @@ def main():
             while PRESET.value() == 0:  # debounce
                 time.sleep_ms(20)
 
-        # Načtení RDS dat po stisku tlačítka na GP16
+        # Načteni RDS dat po stisku tlacitka na GP16
         if RDS.value() == 0:
             print("Nacteni RDS dat...")
             new_station, new_song = radio.read_rds(7000)
@@ -168,7 +175,7 @@ def main():
             while RDS.value() == 0:
                 time.sleep_ms(20)
 
-        # Posun textu každých 300 ms
+        # Posun textu kazdych 300 ms
         if time.ticks_diff(time.ticks_ms(), last_scroll) >= 300:
             scroll_pos += 1
             last_scroll = time.ticks_ms()
