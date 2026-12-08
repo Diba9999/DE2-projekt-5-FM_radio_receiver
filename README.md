@@ -335,10 +335,9 @@ if __name__ == "__main__":
 Finální ověření funkčnosti celého systému, odstranění chyb v kódu i dokumentaci a doladění uživatelského rozhraní.
 
 ### Provedené opravy a finální doladění
-- [x] **Oprava programu:** Oprava několika řádku pros právné fungovaání programu.
+- [x] **Oprava programu:** Oprava několika řádku pro správné fungování programu.
 - [x] **Ladění programu:** Oprava kódu aby běžel rychle a nebyl zatěžován zbytečnými cykly.
-- [x] **Zprovoznění RDS:** Na hodině jsme zprovoznili čtění RDS a jeho správné zobrazení<!-- DOPLŇTE ZDE: např. Oprava vyčítání a dekódování RDS dat ze Si4703 / stabilizace signálu / úprava vykreslování na OLED -->
-
+- [x] **Zprovoznění RDS:** Na hodině jsme zprovoznili čtění RDS a jeho správné zobrazení
 > [!NOTE]
 > **Stav po dokončení projektu (Lab4):**
-> - **Podařilo se opravit:** Hodnoty z RDS občas nefungují správně (mohlo být způsobeno sílou signálu)<!-- DOPLŇTE ZDE: stručný popis toho, co se ve finále podařilo rozchodit a opravit -->
+> - **Podařilo se opravit:** Hodnoty z RDS občas nefungují správně (mohlo být způsobeno sílou signálu
