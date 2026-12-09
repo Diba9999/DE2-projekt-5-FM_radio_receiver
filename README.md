@@ -149,12 +149,15 @@ Finální ověření funkčnosti celého systému, odstranění chyb v kódu i d
 
 ## Lab5: Demonstration and defense
 
+### Domumentace
+- Dokumentace Shpinx: 
+
 ### Materiály k obhajobě
 - **Poster A3:** [poster](other/poster.pdf)
 - **Demo video:** [Video](https://youtu.be/Ff4dBmJW-40)
 
 ### Stáhnutí programu 
-- **Stáhnutelný balíček (kódy + návod):** [FM_tuner_DE2.zip](https://github.com/Diba9999/fm-radio-pico/releases/download/v1/FM_tuner_DE2.zip)
+- **Stáhnutelný balíček (kódy + návod):** [Balíček odkaz](https://github.com/Diba9999/DE2-projekt-5-FM_radio_receiver/releases/tag/v1)
 - **Návod ke spuštění:** [postup](other/README.txt)
 - **Stáhnutelný projekt:** [FM_tuner_DE2.zip](other/FM_tuner_DE2.zip)
 
