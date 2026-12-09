@@ -1,6 +1,6 @@
 """
 Soubor:  main.py
-Ucel:    Hlavni program ovladacjici FM tuner, OLED displej ovladan potenciometrem a tlacitky
+Ucel:    Hlavni program ovladajici FM tuner, OLED displej ovladan potenciometrem a tlacitky
 Autori:  Martin Doucha, Matej Jurka, Jakub Dibelka
 Datum:   2.12.2026
 """
