@@ -89,7 +89,7 @@ def transformace_hlasitosti(value, from_low, from_high, to_low, to_high):
     return (value - from_low) * (to_high - to_low) / (from_high - from_low) + to_low
 
 def read_volume(pot, samples=8):
-    """Přečte průměr z ADC a převede ho na rozsah 0–15."""
+    """Precte prumer z ADC a prevede ho na rozsah 0-15."""
     total = 0
     for _ in range(samples):
         total += pot.read_u16()
@@ -162,7 +162,7 @@ def main():
             while PRESET.value() == 0:  # debounce
                 time.sleep_ms(20)
 
-        # Načteni RDS dat po stisku tlacitka na GP16
+        # Nacteni RDS dat po stisku tlacitka na GP16
         if RDS.value() == 0:
             print("Nacteni RDS dat...")
             new_station, new_song = radio.read_rds(7000)
