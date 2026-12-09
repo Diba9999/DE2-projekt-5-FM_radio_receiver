@@ -24,7 +24,7 @@ def encoder_handler(pin):
     clk_state = clk.value()
     now = time.ticks_ms()
 
-    # Ignorujeme zakmity kratsi než 2 ms pri sepnuti i rozepnuti
+    # Ignorujeme zakmity kratsi nez 2 ms pri sepnuti i rozepnuti
     if clk_state != previous_state and time.ticks_diff(now, last_step) > 2:
         if clk_state == 0:
             if clk_state != dt.value():
