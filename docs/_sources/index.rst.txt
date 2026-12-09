@@ -1,0 +1,59 @@
+FM Radio Receiver with Digital Tuning
+=====================================
+
+.. note::
+   **Autoři:** Martin Doucha, Jakub Dibelka, Matěj Jurka | **Datum vydání:** 9. 12. 2026
+
+Firmware pro digitální FM přijímač postavený na mikrokontroléru **Raspberry Pi Pico** v jazyce **MicroPython**. Zařízení umožňuje přesné digitální ladění stanic, čtení RDS dat, zobrazení informací na OLED displeji a intuitivní ovládání pomocí rotačního enkodéru.
+
+---
+
+Přehled funkcí
+--------------
+
+* **Digitální ladění FM pásma:** Řízení tunerového obvodu Si4703 přes sběrnici I2C (vyhledávání stanic, nastavení hlasitosti, čtení síly signálu RSSI a RDS informací).
+* **Uživatelské rozhraní:** Vykreslování aktuální frekvence, názvu stanice (RDS) a stavu hlasitosti na grafický OLED displej.
+* **Intuitivní ovládání:** Obsluha rotačního enkodéru s tlačítkem pro plynulé přelaďování, automatické vyhledávání a regulaci hlasitosti.
+
+---
+
+Hardwarová architektura
+-----------------------
+
+Projekt propojuje následující klíčové komponenty:
+
+.. list-table:: Přehled použitých komponent
+   :widths: 25 25 50
+   :header-rows: 1
+
+   * - Komponenta
+     - Rozhraní
+     - Účel v projektu
+   * - **Raspberry Pi Pico**
+     - RP2040 (MicroPython)
+     - Řídicí mikrokontrolér celé aplikace
+   * - **FM Tuner Si4703**
+     - I2C + Reset pin
+     - Příjem FM signálu a dekódování RDS dat
+   * - **OLED Displej (SSD1306)**
+     - I2C
+     - Zobrazení frekvence, RDS textu a indikátorů
+   * - **Rotační enkodér**
+     - GPIO (CLK, DT, SW)
+     - Uživatelský vstup (ladění a ovládání menu)
+
+---
+
+Softwarová dokumentace modulů
+-----------------------------
+
+Níže naleznete technickou dokumentaci jednotlivých částí firmwaru vygenerovanou přímo ze zdrojového kódu:
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Moduly firmwaru:
+
+   main
+   Si4703Library
+   display_oled
+   rotary_encoder

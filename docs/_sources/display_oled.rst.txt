@@ -1,0 +1,7 @@
+display\_oled module
+====================
+
+.. automodule:: display_oled
+   :members:
+   :show-inheritance:
+   :undoc-members:
