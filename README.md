@@ -150,7 +150,7 @@ Finální ověření funkčnosti celého systému, odstranění chyb v kódu i d
 ## Lab5: Demonstration and defense
 
 ### Domumentace
-- Dokumentace Sphinx: [dokumentace](https://diba9999.github.io/DE2-projekt-5-FM_radio_receiver/)
+- Sphinx: [dokumentace](https://diba9999.github.io/DE2-projekt-5-FM_radio_receiver/)
 
 ### Materiály k obhajobě
 - **Poster A3:** [poster](other/poster.pdf)
