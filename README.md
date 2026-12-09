@@ -26,6 +26,7 @@ Projekt digitálně laděného FM přijímače založeného na mikrokontroléru 
 - [Lab3: System integration](#lab3-system-integration)
 - [Lab4: Verification and polish](#lab4-verification-and-polish)
 - [Lab5: Demonstration and defense](#lab5-demonstration-and-defense)
+- [Project import](#project-import)
 
 
 
@@ -94,7 +95,7 @@ Všechny připojené moduly jsou napájeny z větve **3,3 V** a mají společnou
 
 ### Použité knihovny a prostředí
 
-- **Verze MicroPythonu:** `MicroPython v1.2x.x` pro Raspberry Pi Pico W
+- **Verze MicroPythonu:** `MicroPython v1.29.0` pro Raspberry Pi Pico W
 - **Vestavěné moduly:** `machine` (`Pin`, `I2C`, `ADC`), `framebuf`, `time`, `sys`, `select`
 
 | Soubor ve složce `src/` | Původ / autor | Popis |
@@ -151,9 +152,15 @@ Finální ověření funkčnosti celého systému, odstranění chyb v kódu i d
 
 ## Lab5: Demonstration and defense
 
+### 
+
 ### Materiály k obhajobě
 - **Poster:** [poster.pdf](other/poster.pdf)
 - **Demo video:** [demo_video.mp4](other/demo_video.mp4) *(případně odkaz na YouTube)*
 
 ### Ukázka finálního zapojení
 <!-- ![Final hardware setup](img/final_setup.jpg) -->
+
+
+## Project import
+
