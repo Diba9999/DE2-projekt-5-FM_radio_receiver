@@ -154,7 +154,7 @@ Finální ověření funkčnosti celého systému, odstranění chyb v kódu i d
 - **Demo video:** [Video](https://youtu.be/Ff4dBmJW-40)
 
 ### Stáhnutí programu 
-- **Návod ke spuštění:** [postup.pdf](other/postup.pdf)
+- **Návod ke spuštění:** [postup.txt](other/postup.txt)
 - **Stáhnutelný projekt:** [FM_tuner_DE2.zip](other/FM_tuner_DE2.zip)
 
 ### Ukázka finálního zapojení
