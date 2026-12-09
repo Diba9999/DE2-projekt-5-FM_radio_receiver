@@ -5,6 +5,8 @@
 
 Projekt digitálně laděného FM přijímače založeného na mikrokontroléru **Raspberry Pi Pico W** a rádiovém modulu **Si4703**. Zařízení umožňuje ladění stanic pomocí rotačního enkodéru, ukládání předvoleb a zobrazování provozních parametrů i RDS informací na grafickém displeji.
 
+Při práci byly použity nástroje umělé inteligence. Využívána byla k debuggingu programů a vylepšení stylistiky.
+
 ### Týmové rozdělení
 
 | Člen týmu | Role a hlavní zaměření |
@@ -26,8 +28,6 @@ Projekt digitálně laděného FM přijímače založeného na mikrokontroléru 
 - [Lab3: System integration](#lab3-system-integration)
 - [Lab4: Verification and polish](#lab4-verification-and-polish)
 - [Lab5: Demonstration and defense](#lab5-demonstration-and-defense)
-- [Project import](#project-import)
-
 
 
 ## Lab1: Proposal and architecture
@@ -49,15 +49,12 @@ V rámci prvního cvičení jsme rozdělili role v týmu, seznámili se s dostup
 ![Block diagram of the FM receiver](img/DE2_navrh_v5.png)
 
 
-
-
 ## Lab2: Device modules
 Ověření funkčnost jednotlivých periferií samostatně před jejich spojením do finální aplikace.
 
 ### Schéma a tabulka zapojení (Pinout)
 
 Všechny připojené moduly jsou napájeny z větve **3,3 V** a mají společnou zem **GND**.
-
 
 ![Connection of modules](img/DE2_zapojeni_v2.png)
 
@@ -132,7 +129,7 @@ Sloučení samostatně otestovaných modulů do jednoho hlavního programu (`mai
 ### Integrace periferií do hlavního programu
 - [x] **Sdílená I2C sběrnice:** Správné nastavení (reset Si4703 před spuštěním OLED SH1106 na `GP4`/`GP5`).
 - [x] **Ladění a hlasitost:** Propojení rotačního enkodéru (`0,1` / `1,0 MHz`) a potenciometru (`GP26`) se Si4703.
-- [x] **Uživatelské rozhraní:** Vykreslování aktuální frekvence, kroku, hlasitosti, RSSI a RDS na OLED displeji.
+- [x] **Uživatelské rozhraní:** Vykreslování aktuální frekvence, kroku, hlasitosti a RDS na OLED displeji.
 - [ ] **Získávání RDS:** Vyčítání RDS zobrazení na OLED displeji (zatím v main.py hodnoty pouze pro test OLED)
 
 > [!NOTE]
@@ -152,15 +149,20 @@ Finální ověření funkčnosti celého systému, odstranění chyb v kódu i d
 
 ## Lab5: Demonstration and defense
 
-### 
-
 ### Materiály k obhajobě
-- **Poster:** [poster.pdf](other/poster.pdf)
-- **Demo video:** [demo_video.mp4](other/demo_video.mp4) *(případně odkaz na YouTube)*
+- **Poster A3:** [poster.pdf](other/poster.pdf)
+- **Demo video:** [Video](https://youtu.be/Ff4dBmJW-40)
+
+### Stáhnutí programu 
+- **Návod ke spuštění:** [postup.pdf](other/postup.pdf)
+- **Stáhnutelný projekt:** [FM_tuner_DE2.zip](other/FM_tuner_DE2.zip)
 
 ### Ukázka finálního zapojení
-<!-- ![Final hardware setup](img/final_setup.jpg) -->
+![Hlavní obrázek](img/DE2_setup.png)
+
+| | |
+|:---:|:---:|
+| ![Levý obrázek](img/DE2_detail_1.png)<br>Detail na OLED displej a rotační enkodér | ![Pravý obrázek](img/DE2_detail_2.png)<br>Detail na FM tuner, potenciometr a tlačítka  |
 
 
-## Project import
 
