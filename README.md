@@ -150,11 +150,11 @@ Finální ověření funkčnosti celého systému, odstranění chyb v kódu i d
 ## Lab5: Demonstration and defense
 
 ### Materiály k obhajobě
-- **Poster A3:** [poster.pdf](other/poster.pdf)
+- **Poster A3:** [poster](other/poster.pdf)
 - **Demo video:** [Video](https://youtu.be/Ff4dBmJW-40)
 
 ### Stáhnutí programu 
-- **Návod ke spuštění:** [postup.txt](other/postup.txt)
+- **Návod ke spuštění:** [postup](other/README.txt)
 - **Stáhnutelný projekt:** [FM_tuner_DE2.zip](other/FM_tuner_DE2.zip)
 
 ### Ukázka finálního zapojení
