@@ -5,7 +5,9 @@
 
 Projekt digitálně laděného FM přijímače založeného na mikrokontroléru **Raspberry Pi Pico W** a rádiovém modulu **Si4703**. Zařízení umožňuje ladění stanic pomocí rotačního enkodéru, ukládání předvoleb a zobrazování provozních parametrů i RDS informací na grafickém displeji.
 
-Při práci byly použity nástroje umělé inteligence. Využívána byla k debuggingu programů a vylepšení stylistiky.
+Při práci byly použity nástroje umělé inteligence (Gemini). Využívána byla k debuggingu programů a vylepšení stylistiky. 
+
+Dále pak Draw.io pro blokové schéma, Circuit Designer IDE pro zapojení a Wokwi pro prvotní simulace modulu.
 
 ### Týmové rozdělení
 
